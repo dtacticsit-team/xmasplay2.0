@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', 'Noto Serif Tamil', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Noto Sans Tamil', ui-monospace, monospace;
+    --font-num: 'JetBrains Mono', ui-monospace, monospace;
+
+    --brass-light: #f0ca7d;
+    --brass-mid: #c89643;
+    --brass-dark: #6f4d19;
+    --walnut-dark: #1d140e;
+    --walnut-mid: #2f2117;
+    --pine-dark: #0f1f1a;
+    --pine-mid: #1a3a2f;
+    --crimson: #b42d2f;
+    --cream: #f5ebd6;
+    --emerald: #3cd08b;
+  }
+
+  /* Optical Tamil font pairing & rendering refinements */
+  html[lang='ta'] {
+    --font-display: 'Noto Serif Tamil', 'Noto Sans Tamil', 'Fraunces', Georgia, serif;
+    --font-sans: 'Noto Sans Tamil', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Noto Sans Tamil', 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #09111d;
+    color: var(--cream);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  input,
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.font-num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Native Tamil script styling (works both when page is Tamil and on inline Tamil cards) */
+.tamil-script,
+html[lang='ta'] body {
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+/* Tamil glyphs are optically taller and wider than Latin; never spread Tamil ligatures */
+html[lang='ta'] .tracking-tight,
+html[lang='ta'] .tracking-wide,
+html[lang='ta'] .tracking-wider,
+html[lang='ta'] .tracking-widest,
+html[lang='ta'] [class*='tracking-['] {
+  letter-spacing: 0 !important;
+}
+
+html[lang='ta'] .italic {
+  font-style: normal;
+}
+
+html[lang='ta'] .uppercase {
+  text-transform: none;
+}
+
+/* Optically balanced Tamil scale so Tamil & English share the same perceived size */
+html[lang='ta'] .font-display {
+  line-height: 1.32;
+}
+
+html[lang='ta'] .t-hero {
+  font-size: clamp(1.65rem, 4.4vw, 3.25rem) !important;
+  line-height: 1.28 !important;
+}
+
+html[lang='ta'] .t-h1 {
+  font-size: 1.25rem !important;
+  line-height: 1.36 !important;
+}
+
+@media (min-width: 640px) {
+  html[lang='ta'] .t-h1 {
+    font-size: 1.5rem !important;
+  }
+}
+
+html[lang='ta'] .t-h2 {
+  font-size: 1.05rem !important;
+  line-height: 1.38 !important;
+}
+
+@media (min-width: 640px) {
+  html[lang='ta'] .t-h2 {
+    font-size: 1.22rem !important;
+  }
+}
+
+html[lang='ta'] .t-body {
+  font-size: 0.84rem !important;
+  line-height: 1.62 !important;
+}
+
+html[lang='ta'] .t-sm {
+  font-size: 0.74rem !important;
+  line-height: 1.52 !important;
+}
+
+html[lang='ta'] .t-xs {
+  font-size: 0.66rem !important;
+  line-height: 1.45 !important;
+}
+
+html[lang='ta'] .t-micro {
+  font-size: 0.6rem !important;
+  line-height: 1.4 !important;
+}
+
+html[lang='ta'] .t-btn {
+  font-size: 0.82rem !important;
+  line-height: 1.35 !important;
+  font-weight: 600;
+}
+
+html[lang='ta'] .t-btn-lg {
+  font-size: 0.92rem !important;
+  line-height: 1.35 !important;
+  font-weight: 700;
+}
+
+/* Smooth scrolling inside modals/overlays on iOS & Android */
+.modal-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+
+/* Subtle brass scrollbar inside legal/settings sheets */
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 11, 8, 0.4);
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(200, 150, 67, 0.45);
+  border-radius: 999px;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(240, 202, 125, 0.7);
+}
+
+/* Safe-area padding helpers */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.brass-panel {
+  background: linear-gradient(155deg, rgba(36, 26, 18, 0.94) 0%, rgba(20, 15, 11, 0.96) 100%);
+  border: 1.5px solid rgba(220, 173, 92, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 178, 0.25),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.55),
+    0 12px 32px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+}
+
+.brass-button {
+  background: linear-gradient(180deg, #e5b864 0%, #b58231 55%, #8a5d19 100%);
+  border: 1px solid #f7dc9e;
+  color: #1c1104;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 214, 0.65),
+    0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+
+.brass-button:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 214, 0.78),
+    0 6px 18px rgba(235, 184, 92, 0.35);
+}
+
+.brass-button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.brass-button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.crimson-button {
+  background: linear-gradient(180deg, #d64545 0%, #a52427 58%, #731618 100%);
+  border: 1px solid #f09595;
+  color: #fff5ea;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 210, 0.4),
+    0 4px 16px rgba(180, 45, 47, 0.42);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.crimson-button:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.crimson-button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.crimson-button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.rivet {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, #f5d896, #936827 70%, #442b08 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(240, 202, 125, 0.55), 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(240, 202, 125, 0), 0 8px 28px rgba(240, 202, 125, 0.42);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 3.2s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes completionFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+.completion-banner {
+  animation: completionFlash 2.1s ease-out forwards;
+}
+
+input[type='range'].brass-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10251c, #1a3b2e);
+  border: 1px solid rgba(200, 150, 67, 0.5);
+  outline: none;
+}
+
+input[type='range'].brass-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 30%, #fae2aa, #c99438 72%, #6d4711 100%);
+  border: 2px solid #f9eccf;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+input[type='range'].brass-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 30%, #fae2aa, #c99438 72%, #6d4711 100%);
+  border: 2px solid #f9eccf;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
